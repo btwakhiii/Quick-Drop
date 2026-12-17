@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>QuickDrop — Delivery in Minutes</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0c831f" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Phone Login Screen -->
+  <section id="loginScreen" class="login-screen hidden">
+    <div class="login-hero">
+      <div class="hero-pill">⚡ Blink-Fast Local Delivery</div>
+      <h1>QuickDrop</h1>
+      <p>Fresh groceries, snacks & daily needs delivered straight to your doorstep.</p>
+    </div>
+
+    <div class="login-card">
+      <h2>Login with Mobile Number</h2>
+      <p class="muted">Save your number & address to place and track orders smoothly.</p>
+      <form id="phoneLoginForm" class="stack-form">
+        <label for="loginPhone">Mobile Number</label>
+        <div class="phone-box">
+          <span class="prefix">🇮🇳 +91</span>
+          <input id="loginPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="9876543210" required />
+        </div>
+
+        <label for="loginName">Your Name (Optional)</label>
+        <input id="loginName" type="text" placeholder="e.g. Aarav" />
+
+        <label for="loginAddress">Delivery Address</label>
+        <input id="loginAddress" type="text" placeholder="House no., street, area, landmark" required />
+
+        <button type="submit" class="btn-primary full-btn">Start Shopping →</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Main App Shell -->
+  <div id="mainApp" class="app-shell hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div id="secretAdminTrigger" class="brand-left" title="QuickDrop">
+          <div class="eta-badge">⚡ Delivery in <span id="etaLabel">12 mins</span></div>
+          <div id="addressLine" class="address-line">Tap to edit address</div>
+        </div>
+        <button id="accountBtn" type="button" class="pill-action">Account</button>
+      </div>
+
+      <div class="search-container">
+        <span class="search-icon">🔍</span>
+        <input id="searchInput" type="search" placeholder='Search "milk", "chips", "fruits", "atta"...' autocomplete="off" />
+        <button id="clearSearchBtn" type="button" class="clear-btn hidden">✕</button>
+      </div>
+
+      <div id="categoryChips" class="category-chips"></div>
+    </header>
+
+    <!-- Storefront View -->
+    <main id="shopView" class="page-view">
+      <div class="promo-banner">
+        <div>
+          <span class="promo-tag">SUPER SAVER</span>
+          <strong>Zero WhatsApp Hassle · Live Order Tracking</strong>
+          <p>Fresh stock added directly & updated in real time.</p>
+        </div>
+        <div class="promo-bolt">🛒</div>
+      </div>
+
+      <div class="section-row">
+        <h2 id="sectionHeading">Bestsellers Near You</h2>
+        <span id="itemCounter" class="counter-pill">0 items</span>
+      </div>
+
+      <div id="productGrid" class="product-grid"></div>
+    </main>
+
+    <!-- Customer Orders View -->
+    <main id="ordersView" class="page-view hidden">
+      <div class="section-row">
+        <h2>My Orders</h2>
+        <button id="backShopBtn" type="button" class="soft-btn">Shop More</button>
+      </div>
+      <div id="myOrdersList" class="card-stack"></div>
+    </main>
+
+    <!-- Hidden Owner-Only Admin View (Shown ONLY after PIN 8285 on owner device) -->
+    <main id="adminView" class="page-view hidden">
+      <div class="section-row">
+        <div>
+          <h2>Owner Admin Panel</h2>
+          <span class="muted">Unlocked on this device only</span>
+        </div>
+        <button id="lockAdminBtn" type="button" class="danger-pill">Lock</button>
+      </div>
+
+      <div class="panel-card">
+        <h3>Add New Product</h3>
+        <form id="productForm" class="stack-form">
+          <input id="pName" type="text" placeholder="Product name (e.g. Farm Fresh Milk)" required />
+          <div class="grid-2">
+            <input id="pPrice" type="number" min="1" step="1" placeholder="Price ₹ (e.g. 32)" required />
+            <input id="pUnit" type="text" placeholder="Pack/Weight (e.g. 500 ml)" required />
+          </div>
+          <div class="grid-2">
+            <input id="pCategory" type="text" list="catSuggestions" placeholder="Category (e.g. Dairy)" required />
+            <input id="pEmoji" type="text" placeholder="Emoji (e.g. 🥛)" value="🥑" maxlength="4" />
+          </div>
+          <datalist id="catSuggestions">
+            <option value="Dairy & Bread"></option>
+            <option value="Fruits & Veg"></option>
+            <option value="Snacks & Munchies"></option>
+            <option value="Cold Drinks"></option>
+            <option value="Daily Essentials"></option>
+          </datalist>
+          <button type="submit" class="btn-primary">Publish Product</button>
+        </form>
+      </div>
+
+      <div class="panel-card">
+        <h3>Customer Orders</h3>
+        <div id="adminOrdersList" class="card-stack"></div>
+      </div>
+
+      <div class="panel-card">
+        <h3>Catalog Items</h3>
+        <div id="adminCatalogList" class="card-stack"></div>
+      </div>
+    </main>
+
+    <!-- Floating Cart Bar -->
+    <div id="cartBar" class="cart-bar hidden">
+      <div class="cart-info">
+        <div id="cartCountPrice" class="cart-main">1 item · ₹32</div>
+        <div class="cart-sub">Instant direct checkout</div>
+      </div>
+      <button id="checkoutBtn" type="button" class="cart-btn">Checkout →</button>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-bar">
+      <button id="tabHome" type="button" class="tab-btn active">
+        <span>🏠</span>
+        <small>Home</small>
+      </button>
+      <button id="tabOrders" type="button" class="tab-btn">
+        <span>📦</span>
+        <small>Orders</small>
+      </button>
+      <button id="tabAdmin" type="button" class="tab-btn hidden">
+        <span>🛡️</span>
+        <small>Admin</small>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Admin PIN Modal -->
+  <div id="pinModal" class="overlay hidden">
+    <div class="modal-box">
+      <h3>Admin Unlock</h3>
+      <p class="muted">Enter PIN to enable admin controls on this device.</p>
+      <form id="pinForm" class="stack-form">
+        <input id="pinInput" type="password" inputmode="numeric" maxlength="6" placeholder="••••" required />
+        <div class="grid-2">
+          <button type="button" id="pinCancelBtn" class="btn-ghost">Cancel</button>
+          <button type="submit" class="btn-primary">Unlock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Banner -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
