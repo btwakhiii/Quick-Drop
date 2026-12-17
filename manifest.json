@@ -1,0 +1,18 @@
+{
+  "name": "QuickDrop — Fast Local Delivery",
+  "short_name": "QuickDrop",
+  "description": "Fast local grocery & essentials delivery in minutes",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f8cb46",
+  "theme_color": "#0c831f",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%23f8cb46'/%3E%3Ccircle cx='96' cy='96' r='68' fill='%230c831f'/%3E%3Cpath d='M106 42L58 104h34l-6 46 48-62h-34l6-46z' fill='%23ffffff'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
